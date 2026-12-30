@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}Virtual Try-On | TrueFit AI{% endblock %}
+{% block content %}
+<section class="section-heading"><span class="eyebrow">VIRTUAL FITTING ROOM</span><h1>Build your <span>look.</span></h1><p class="muted">Add your photo and the clothing item you want to preview.</p></section>
+<form class="tryon-form" method="POST" enctype="multipart/form-data">
+  <div class="upload-grid">
+    <div class="upload-card"><div class="upload-title"><span>01</span><div><h3>Your photo</h3><p>Choose a clear image of yourself.</p></div></div><label class="drop-zone" for="person_image"><span class="upload-icon">＋</span><strong>Upload your photo</strong><small>JPG or PNG · Max 10 MB total</small><img id="person-preview" class="preview-image" alt="Your photo preview"><input id="person_image" name="person_image" type="file" accept=".jpg,.jpeg,.png,image/jpeg,image/png" required></label></div>
+    <div class="upload-card"><div class="upload-title"><span>02</span><div><h3>Clothing image</h3><p>Choose the garment you like.</p></div></div><label class="drop-zone" for="garment_image"><span class="upload-icon">＋</span><strong>Upload clothing</strong><small>JPG or PNG · Max 10 MB total</small><img id="garment-preview" class="preview-image" alt="Clothing preview"><input id="garment_image" name="garment_image" type="file" accept=".jpg,.jpeg,.png,image/jpeg,image/png" required></label></div>
+  </div>
+  <div class="category-panel"><div><h3>Choose clothing category</h3><p class="muted">Select the type of garment you uploaded.</p></div><div class="category-options"><label><input type="radio" name="category" value="Top" checked><span>Top</span></label><label><input type="radio" name="category" value="Pants"><span>Pants</span></label><label><input type="radio" name="category" value="Dress"><span>Dress</span></label></div></div>
+  <div class="form-actions"><p class="muted">Your images are uploaded securely to this project for the next processing stage.</p><button class="button primary" type="submit">Continue <span>→</span></button></div>
+</form>
+{% endblock %}

@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block title %}Body Analysis | TrueFit AI{% endblock %}
+{% block content %}
+<section class="section-heading">
+  <span class="eyebrow">BODY ANALYSIS</span>
+  <h1>Body Analysis <span>Results</span></h1>
+  <p class="muted">Your body landmarks and proportions have been analyzed successfully.</p>
+</section>
+<div class="result-grid">
+  <div class="result-card">
+    <h3>Your uploaded photo</h3>
+    <img src="{{ url_for('static', filename='uploads/' + person_image) }}" alt="Uploaded person image">
+  </div>
+  <div class="result-card">
+    <h3>Pose detection preview</h3>
+    <img src="{{ url_for('static', filename='results/' + body_metrics.preview_filename) }}" alt="Detected body pose">
+  </div>
+  <div class="result-card">
+    <h3>Clothing · {{ category }}</h3>
+    <img src="{{ url_for('static', filename='uploads/' + garment_image) }}" alt="Uploaded clothing image">
+  </div>
+</div>
+<section class="notice">
+  <h3>Body proportions (image pixels)</h3>
+  <p><strong>Shoulder width:</strong> {{ body_metrics.shoulder_width_px }} px</p>
+  <p><strong>Hip width:</strong> {{ body_metrics.hip_width_px }} px</p>
+  <p><strong>Torso length:</strong> {{ body_metrics.torso_length_px }} px</p>
+  <p><strong>Shoulder-to-torso ratio:</strong> {{ body_metrics.shoulder_to_torso_ratio }}</p>
+  <p><strong>Hip-to-torso ratio:</strong> {{ body_metrics.hip_to_torso_ratio }}</p>
+  <p class="muted">{{ body_metrics.note }}</p>
+</section>
+<div class="notice">
+  <h3>Measurement Information</h3>
+  <p class="muted">
+    Measurements are estimated from image pixels and do not represent
+    confirmed physical measurements or clothing sizes.
+  </p>
+</div>
+
+<a class="button primary" href="{{ url_for('main.tryon') }}">Analyze another outfit</a>
+{% endblock %}

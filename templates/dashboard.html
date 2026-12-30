@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}Dashboard | TrueFit AI{% endblock %}
+{% block content %}
+<section class="dashboard-head">
+  <div><span class="eyebrow">YOUR PERSONAL STUDIO</span><h1>Hello, {{ session.get('full_name', 'there') }} 👋</h1><p class="muted">Ready to explore a new look today?</p></div>
+  <div class="avatar">{{ session.get('username', 'U')[:1]|upper }}</div>
+</section>
+<section class="dashboard-grid">
+  <div class="dash-main">
+    <div class="dash-banner"><div><span class="eyebrow">VIRTUAL TRY-ON</span><h2>See the outfit.<br>Imagine the possibilities.</h2><p>Upload your photo and a clothing image to begin.</p><a class="button light" href="{{ url_for('main.tryon') }}">Start try-on <span>→</span></a></div><div class="banner-symbol">TF</div></div>
+    <div class="info-panel"><h3>How it works</h3><div class="steps"><div><b>1</b><strong>Upload</strong><small>Add your photo</small></div><div><b>2</b><strong>Select</strong><small>Choose a garment</small></div><div><b>3</b><strong>Preview</strong><small>Review your upload</small></div></div></div>
+  </div>
+  <aside class="profile-panel"><span class="eyebrow">ACCOUNT</span><div class="profile-avatar">{{ session.get('username', 'U')[:1]|upper }}</div><h3>{{ session.get('full_name') }}</h3><p class="muted">@{{ session.get('username') }}</p><a class="text-link" href="{{ url_for('auth.logout') }}">Sign out →</a></aside>
+</section>
+{% endblock %}
